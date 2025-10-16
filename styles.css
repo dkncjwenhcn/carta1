@@ -1,0 +1,111 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1e1e60, #0f0f25);
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.globe {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg');
+    background-size: cover;
+    border-radius: 50%;
+    opacity: 0.25;
+    filter: drop-shadow(0 0 15px rgba(0, 150, 255, 0.4));
+    animation: float 6s ease-in-out infinite alternate;
+}
+
+/* 🧭 Posiciones */
+.top {
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.bottom {
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.left {
+    left: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.right {
+    right: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+@keyframes float {
+    from { transform: translateY(-10px) rotateY(0deg); }
+    to { transform: translateY(10px) rotateY(360deg); }
+}
+
+
+.card {
+    position: relative;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transform-style: preserve-3d;
+    animation: cardSpin 2s ease;
+    z-index: 10;
+}
+
+.card h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: #222;
+}
+
+.card h2 {
+    color: #007bff;
+    font-size: 18px;
+    margin: 10px 0;
+    letter-spacing: 1px;
+}
+
+.card p {
+    color: #555;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background-color: #007bff;
+    width: 60%;
+    margin: 10px auto;
+}
+
+@keyframes cardSpin {
+    from { transform: rotateY(-90deg) scale(0.8); opacity: 0; }
+    to { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+
+@media (max-width: 500px) {
+    .globe {
+        width: 180px;
+        height: 180px;
+    }
+    .card {
+        width: 280px;
+        padding: 20px;
+    }
+}
+
+
+
+
